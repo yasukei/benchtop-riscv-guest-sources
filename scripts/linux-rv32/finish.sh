@@ -56,7 +56,7 @@ for image in fw_dynamic.bin Image rootfs.cpio; do
 done
 
 # Buildroot's legal-info hardlinks source downloads. Preserve the links so the
-# offline download cache and legal-info do not store two copies of each tarball.
+# bundled download cache and legal-info do not store two copies of each tarball.
 bundle=linux-rv32-$release-1
 mkdir -p "/build/$bundle"/{configs,scripts}
 cd "/build/$bundle"
@@ -73,8 +73,4 @@ cp "${busybox[0]}/.config" configs/busybox.config
   "${cross}objdump" --version
   dpkg-query -W -f='${Package} ${Version}\n'
 } > toolchain.txt
-find . -type f -print0 | sort -z | xargs -0 sha256sum > /build/source-sha256sums
-mv /build/source-sha256sums SHA256SUMS
-cd /build
-tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
-  -cf - "$bundle" | gzip -n -1 > "$artifacts/$bundle-corr-src.tar.gz"
+"$inputs/package-source.sh" "/build/$bundle" "$artifacts"

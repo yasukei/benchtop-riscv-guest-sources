@@ -2,16 +2,18 @@
 
 This repository publishes corresponding source for the RV32IMA Linux guest used by
 [benchtop-riscv](https://github.com/yasukei/benchtop-riscv). The source releases include
-the exact upstream tarballs, licenses, patches, configurations and scripts used to
-build OpenSBI, Linux and the BusyBox initramfs.
+the exact upstream guest sources, licenses, patches, configurations and scripts
+used to build OpenSBI, Linux and the BusyBox initramfs. Their build-tool download
+pins are listed in the archive's README and SHA-256 manifest.
 
 ## Linux guest 2026.02.1-1
 
 - [Download the complete corresponding source archive][archive].
-- Size is 322,975,158 bytes.
-- SHA-256 is `c0d8012e4507b774d3fe9d6cfaad52e98716f613c106957929ff2ba9defe42b5`.
+- Size is 166,768,049 bytes.
+- SHA-256 is `e4db8d8999d073829ca1274d25c77db4edb7b52854aefdf3d35f5055760248ae`.
 
-The archive's README explains how to rebuild using its packaged source downloads.
+The archive's README explains how to rebuild using the bundled guest sources and
+fetch the pinned build tools from the official Buildroot mirror.
 This checkout also provides the [build script](scripts/build-linux-rv32.sh) and
 [build inputs](scripts/linux-rv32/) for rebuilding from the official Buildroot mirror.
 

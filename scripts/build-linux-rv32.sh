@@ -6,7 +6,7 @@ umask 022
 
 if [[ ${1:-} == --help ]]; then
   echo "Usage: $0 OUTPUT_DIR [UNPACKED_SOURCE_ARCHIVE]"
-  echo "OUTPUT_DIR must be empty. An unpacked archive supplies the exact source downloads."
+  echo "OUTPUT_DIR must be empty. An unpacked archive supplies the guest sources."
   echo "Set CONTAINER_RUNTIME to use a runtime other than docker."
   echo "Set GUEST_CA_CERTIFICATES to a PEM trust bundle if the container needs a custom CA."
   exit 0
@@ -46,7 +46,7 @@ if (( $# == 2 )); then
   sources=$(cd -- "$2" && pwd)
   test -d "$sources/downloads"
   cp -- "$sources/$tarball" "$staging/"
-  mounts+=(--network none --mount "type=bind,src=$sources,dst=/sources,readonly")
+  mounts+=(--mount "type=bind,src=$sources,dst=/sources,readonly")
 else
   curl --fail --silent --show-error --location --retry 2 \
     "https://buildroot.org/downloads/$tarball" -o "$staging/$tarball"

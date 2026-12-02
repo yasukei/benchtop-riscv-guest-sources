@@ -25,6 +25,7 @@ make=(make -C /build/buildroot O=/build/output)
 # default recipes allow the downloads without a hash.
 (
   cd "$BR2_DL_DIR"
+  sha256sum --strict --check /inputs/linux-rv32/host-sources.sha256
   sha256sum -c <<'SOURCES'
 ce5c4f1205f9729286b569b037649591555f31ca1e03cc504bd3b70b8e58a8d5  linux/linux-6.19.12.tar.xz
 2cf856a4e5e2e052948ddb54ba48232b1f698b7f52e0374fc7d17d51e8c8f7ce  opensbi/opensbi-1.7.tar.gz
